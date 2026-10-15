@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jihwan Kim (김지환), Seoul National University</title>
+<meta name="description" content="Jihwan Kim, Electrical and Computer Engineering, Seoul National University. Data systems that change their structure while they keep serving traffic: online schema change, live sharding, and distributed graph indexes for vector search.">
+<meta property="og:title" content="Jihwan Kim">
+<meta property="og:description" content="Data systems that change their structure while they keep serving traffic.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://jimmyjib.github.io/">
+<link rel="canonical" href="https://jimmyjib.github.io/">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1c2126;
+    --muted: #5b6570;
+    --rule: #dce1e6;
+    --link: #1f4fa3;
+    --link-hover: #12367a;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16191c;
+      --ink: #e3e6e9;
+      --muted: #9ba4ad;
+      --rule: #2c3238;
+      --link: #9cb8ee;
+      --link-hover: #c6d6f6;
+    }
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Newsreader", "Iowan Old Style", Charter, Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-kerning: normal;
+  }
+
+  .page {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 3rem;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.82em; overflow-wrap: anywhere; }
+
+  /* Header */
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+  h1 [lang="ko"] {
+    margin-left: 0.1em;
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .role { margin-top: 0.3rem; color: var(--muted); }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+    margin-top: 0.7rem;
+  }
+
+  /* The one large element: what the work is about */
+  .lede {
+    margin: 3.25rem 0 1.4rem;
+    max-width: 19em;
+    font-size: clamp(1.7rem, 1.15rem + 1.7vw, 2.3rem);
+    font-weight: 380;
+    line-height: 1.17;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
+  }
+  .intro p + p { margin-top: 0.9rem; }
+
+  /* Sections with headings hung in the margin */
+  .section {
+    margin-top: 3.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h2 {
+    font-size: 1.125rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .body p, .intro p { max-width: 37rem; }
+
+  .entry + .entry { margin-top: 2.1rem; }
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .meta {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .entry p + p { margin-top: 0.7rem; }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    margin-top: 0.6rem;
+    font-size: 1rem;
+  }
+
+  .plain p + p { margin-top: 0.5rem; }
+
+  footer {
+    margin-top: 4rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 50rem) {
+    .grid {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      column-gap: 2.75rem;
+    }
+    .grid > .body { grid-column: 2; }
+    .grid > h2 { grid-column: 1; margin-bottom: 0; padding-top: 0.08rem; }
+    .page { padding-top: 5.5rem; }
+  }
+
+  @media (max-width: 30rem) {
+    .page { padding: 2.75rem 1rem 2.5rem; }
+    .lede { margin-top: 2.5rem; }
+  }
+
+  @media print {
+    :root { --paper: #fff; --ink: #000; --muted: #444; --link: #000; --rule: #ccc; }
+    .page { padding: 0; max-width: none; }
+    .entry { break-inside: avoid; }
+    h2, h3, .meta { break-after: avoid; }
+    .links a::after, .contact a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="grid">
+    <div class="body">
+      <h1>Jihwan Kim <span lang="ko">김지환</span></h1>
+      <p class="role">Undergraduate in Electrical and Computer Engineering, Seoul National University. Graduating February 2027. I also go by Jimmy Kim (GitHub: jimmyjib, and jjh-kim at Sendbird).</p>
+      <ul class="contact" role="list">
+        <li><a href="mailto:jimmynew1130@gmail.com">jimmynew1130@gmail.com</a></li>
+        <li><a href="cv.pdf">CV (PDF)</a></li>
+        <li><a href="https://github.com/jimmyjib">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jihwan-kim-b4a60a283/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid intro" aria-label="About">
+      <div class="body">
+        <p class="lede">I work on data systems that have to change their structure while they keep serving traffic.</p>
+        <p>From 2021 to 2025 I was a software engineer on Sendbird’s data infrastructure team, full-time until 2024 and part-time after I returned to school. There I worked on schema changes and sharding for very large production MySQL tables that could not be taken offline. Back at SNU, I took the same kind of problem to distributed vector search. My undergraduate thesis made online insertion cheaper in a graph index split across servers, and I now study how such an index should place its data across servers as the query load shifts.</p>
+        <p>My interests are database and distributed systems, including storage and systems for data-intensive and ML workloads. I am applying to graduate programs for Fall 2027.</p>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="industry">
+      <h2 id="industry">Industry</h2>
+      <div class="body">
+        <article class="entry">
+          <h3>Software engineer, data infrastructure team, Sendbird</h3>
+          <p class="meta">Seoul. Full-time from March 2021 to September 2024, then part-time through December 2025.</p>
+          <p>Built and operated database infrastructure for large production MySQL workloads on AWS: schema migration, sharding on Vitess, database management, and observability. Completed live sharding of a production table with more than 30 billion rows within two weeks, without downtime.</p>
+        </article>
+
+        <article class="entry">
+          <h3>SB-OSC: online schema change for Aurora MySQL</h3>
+          <p class="meta">Built at Sendbird and open-sourced under the Apache 2.0 license. I am the main contributor to the repository and wrote the design post.</p>
+          <p>Schema changes on our largest tables were taking weeks, and the widely used tools gh-ost, pt-osc and fb-osc each work on a single thread and cannot resume once interrupted. SB-OSC copies the table in parallel primary-key chunks and, when it falls behind, reads several binlog files in parallel. Instead of replaying each captured change in order, it re-copies the current row for every changed primary key, so changes can be applied in parallel and in any order. It saves its progress so an interrupted migration can resume, validates the copy, and swaps the tables with a rename that blocks queries for at most about three seconds and is reverted if the last changes do not finish in time.</p>
+          <p>It migrated MySQL tables larger than 10&nbsp;TB within three days while they kept receiving writes. It needs integer primary keys, and it cannot guarantee consistency if primary keys are updated during a migration.</p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/sendbird/sb-osc">sendbird/sb-osc on GitHub</a></li>
+            <li><a href="https://sendbird.com/blog/sb-osc-sendbird-online-schema-change">Design post on the Sendbird blog</a></li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3>Vitess upstream: a maximum lifetime for pooled connections</h3>
+          <p class="meta">Merged November 2022.</p>
+          <p>When a read replica was added to our Aurora cluster, Vitess tablets kept the connections they already held and did not rebalance onto the new reader. Starting from a reference branch by a PlanetScale engineer, which the pull request cites, I brought a maximum lifetime for pooled connections upstream as the vttablet flag <code>--queryserver-config-pool-conn-max-lifetime</code>. A connection older than its lifetime is closed and reopened when it is returned to the pool. I made the lifetime random between <var>t</var> and 2<var>t</var>, because with one fixed value all connections reopened at about the same time. We ran the change in production for a few months before opening the pull request.</p>
+          <ul class="links" role="list">
+            <li><a href="https://github.com/vitessio/vitess/pull/11337">vitessio/vitess pull request #11337</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="research">
+      <h2 id="research">Research</h2>
+      <div class="body">
+        <article class="entry">
+          <h3>Accelerating Online Insertion in Distributed Graph ANN</h3>
+          <p class="meta">My undergraduate thesis, SNU AISys Lab, advised by Prof. Jinho Lee; co-author Sukjin Kim. Completed June 2026.</p>
+          <p>Some recent distributed indexes for approximate nearest neighbor search, such as BatANN, keep one graph split across servers and hand a search to whichever server owns the next node. Inserting a vector online in this setting means linking it to its neighbors, adding edges back from them, and making it visible to later searches. In our four-partition prototype, one insert turns into eight to nine small update requests on average, each addressed to one partition. We designed an online insertion protocol for this setting, then cut its traffic in three ways: the new vector rides on messages its own search already sends, edge updates are grouped by destination server, and insert requests are attached to outgoing search messages. A merge step at the coordinator keeps a newly inserted vector visible to searches that overlap its unfinished updates.</p>
+          <p>On a 1&nbsp;Gbps cluster with four partitions (SIFT500K and GIST400K), the three techniques cut the coordinator’s outbound TCP segments by 59–79% and raised insert throughput to 1.7–2.1× that of the same protocol with the techniques turned off, with recall@10 within 0.21 percentage points of that configuration. The gain depends on the network being the bottleneck and may be smaller on faster networks.</p>
+        </article>
+
+        <article class="entry">
+          <h3>Balancing search work across servers in a distributed graph index</h3>
+          <p class="meta">Ongoing work after the thesis, SNU AISys Lab, advised by Prof. Jinho Lee. Since summer 2026.</p>
+          <p>Splitting a graph index so that each server holds the same number of nodes does not split the search work evenly, because searches concentrate on some regions of the graph. I am studying how to move nodes, and replicate a few, based on the search work each node actually receives, so that the busiest server does less work without lowering recall, and how to adapt this placement as the query workload changes.</p>
+        </article>
+
+        <article class="entry">
+          <h3>Query-cost-aware overload control for backend data services</h3>
+          <p class="meta">Research project, SNU NXC Lab, advised by Prof. Kyunghan Lee. September to December 2025.</p>
+          <p>In a microservice application, a few expensive queries can tie up an I/O-bound data service and starve the cheap requests queued behind them. I proposed a throttling design built around a proxy in front of the data service. It matches API calls to the queries they issue by their delay distributions, then admits requests based on query patterns. To motivate the design, I analyzed Alibaba production traces and reproduced the TopFull (SIGCOMM ’24) benchmark.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="body plain">
+        <p>B.S. in Electrical and Computer Engineering, Seoul National University, 2019 to February 2027 (expected).</p>
+        <p>Summer 2020: research intern in Prof. Hyeong-Seok Ko’s computer graphics lab at SNU, where I implemented Baraff and Witkin’s implicit cloth simulation in C++ and OpenGL (<a href="https://github.com/jimmyjib/cloth-simulation">jimmyjib/cloth-simulation</a>).</p>
+        <p>National Excellence Scholarship for Science and Engineering. Hansung Nobel Science and Mathematics Scholarship.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="grid">
+    <p class="body">Last updated October 2026.</p>
+  </footer>
+
+</div>
+</body>
+</html>
